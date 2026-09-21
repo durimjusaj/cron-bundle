@@ -3,6 +3,7 @@
     "type": "symfony-bundle",
     "description": "Symfony cron",
     "license": "MIT",
+    "version": "3.0",
     "authors": [
         {
             "name": "Dries De Peuter",
@@ -37,7 +38,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "2.0-dev"
+            "dev-master": "3.0-dev"
         }
     },
     "require-dev": {
