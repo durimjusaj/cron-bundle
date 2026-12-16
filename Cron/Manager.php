@@ -21,6 +21,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\Persistence\ObjectManager;
 use Doctrine\Persistence\ObjectRepository;
 use Exception;
+use LogicException;
 use Throwable;
 
 /**
@@ -32,7 +33,15 @@ class Manager
 
     public function __construct(ManagerRegistry $registry)
     {
-        $this->manager = $registry->getManagerForClass(CronJob::class);
+        $manager = $registry->getManagerForClass(CronJob::class);
+        if ($manager === null) {
+            throw new LogicException(sprintf(
+                'No Doctrine ObjectManager found for "%s". Ensure CronCronBundle entities are mapped.',
+                CronJob::class
+            ));
+        }
+
+        $this->manager = $manager;
     }
 
     protected function getJobRepo(): EntityRepository|ObjectRepository
