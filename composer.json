@@ -3,7 +3,7 @@
     "type": "symfony-bundle",
     "description": "Symfony cron",
     "license": "MIT",
-    "version": "3.1.1",
+    "version": "3.1.2",
     "authors": [
         {
             "name": "Dries De Peuter",
@@ -26,15 +26,17 @@
         "symfony/process": "^8.0"
     },
     "autoload": {
-        "psr-4" : {
-            "Cron\\CronBundle\\" : ""
+        "psr-4": {
+            "Cron\\CronBundle\\": ""
         },
         "exclude-from-classmap": [
             "/Tests/"
         ]
     },
     "autoload-dev": {
-        "psr-4": { "Cron\\CronBundle\\Tests\\": "Tests/" }
+        "psr-4": {
+            "Cron\\CronBundle\\Tests\\": "Tests/"
+        }
     },
     "extra": {
         "branch-alias": {

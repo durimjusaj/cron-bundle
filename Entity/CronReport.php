@@ -10,9 +10,8 @@ use Doctrine\ORM\Mapping as ORM;
 class CronReport
 {
     #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     #[ORM\Column(type: 'integer')]
-    #[ORM\GeneratedValue(strategy: 'SEQUENCE')]
-    #[ORM\SequenceGenerator(sequenceName: 'cron_report_id_seq', allocationSize: 1)]
     private ?int $id = null;
 
     #[ORM\Column(name: 'run_at', type: 'datetime', nullable: true)]
