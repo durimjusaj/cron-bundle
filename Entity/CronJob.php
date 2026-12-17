@@ -8,12 +8,14 @@ use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 
 #[ORM\Entity(repositoryClass: CronJobRepository::class)]
-#[ORM\Table(name: 'cron_job', uniqueConstraints: [new ORM\UniqueConstraint(name: 'un_name', columns: ['name'])])]
+#[ORM\Table(name: 'cron_job')]
+#[ORM\UniqueConstraint(name: 'un_name', columns: ['name'])]
 class CronJob
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue(strategy: 'AUTO')]
     #[ORM\Column(type: 'integer')]
+    #[ORM\GeneratedValue(strategy: 'SEQUENCE')]
+    #[ORM\SequenceGenerator(sequenceName: 'cron_job_id_seq', allocationSize: 1)]
     private ?int $id = null;
 
     #[ORM\Column(type: 'string', length: 191)]
